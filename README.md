@@ -18,7 +18,7 @@
 ## Быстрый старт (Docker)
 
 ```sh
-git clone <repo_url>
+git clone https://github.com/dontpanicw/testOzon
 cd Test_task_ozon
 docker-compose up --build
 ```
