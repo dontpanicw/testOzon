@@ -1,0 +1,109 @@
+# Scalar для времени
+scalar Time
+
+# -----------------
+# Типы данных
+# -----------------
+
+type User {
+  id: ID!
+  username: String!
+  createdAt: Time!
+}
+
+type Post {
+  id: ID!
+  authorId: ID!
+  title: String!
+  body: String!
+  allowComments: Boolean!
+  commentsCount: Int!
+  createdAt: Time!
+  comments(first: Int, after: String): CommentConnection!
+}
+
+
+
+type Comment {
+  id: ID!
+  postId: ID!
+  authorId: ID!
+  parentId: ID
+  body: String!
+  createdAt: Time!
+  replies(first: Int, after: String): CommentConnection!
+}
+
+# -----------------
+# Input типы для мутаций
+# -----------------
+
+input CreatePostInput {
+  authorId: ID!
+  title: String!
+  body: String!
+  allowComments: Boolean = true
+}
+
+input CreateCommentInput {
+  postId: ID!
+  authorId: ID!   # обязательно
+  body: String!
+}
+
+# -----------------
+# Pagination
+# -----------------
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+type PostEdge {
+  cursor: String!
+  node: Post!
+}
+
+type PostConnection {
+  edges: [PostEdge!]!
+  pageInfo: PageInfo!
+}
+
+type CommentEdge {
+  cursor: String!
+  node: Comment!
+}
+
+type CommentConnection {
+  edges: [CommentEdge!]!
+  pageInfo: PageInfo!
+}
+
+# -----------------
+# Query
+# -----------------
+
+type Query {
+  posts(first: Int, after: String): PostConnection!
+  post(id: ID!): Post
+  comments(postId: ID!, parentId: ID, first: Int, after: String): CommentConnection!
+}
+
+# -----------------
+# Mutation
+# -----------------
+
+type Mutation {
+  createPost(input: CreatePostInput!): Post!
+  createComment(input: CreateCommentInput!): Comment!
+}
+
+# -----------------
+# Subscription
+# -----------------
+
+type Subscription {
+  commentAdded(postId: ID!): Comment!
+}
+

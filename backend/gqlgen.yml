@@ -1,0 +1,21 @@
+schema:
+  - internal/graphql/schema.graphqls
+
+exec:
+  filename: internal/graphql/generated.go
+  package: graphql
+
+models:
+  Post:
+    model: test_Ozon/internal/domain.Post
+  Comment:
+    model: test_Ozon/internal/domain.Comment
+
+model:
+  filename: internal/graphql/models_gen.go
+  package: graphql
+
+resolver:
+  layout: follow-schema
+  dir: internal/graphql
+  package: graphql
